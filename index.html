@@ -1,191 +1,492 @@
+# Luxury Jewelry Website – Complete Responsive Redesign
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Jewelry</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8fafc;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+    }
+
+    .card-hover {
+      transition: all 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card-hover:hover {
+      transform: rotateY(10deg) translateY(-10px) scale(1.03);
+      box-shadow: 0px 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+      );
+      top: 0;
+      left: -100%;
+      transition: 0.7s;
+    }
+
+    .shine:hover::before {
+      left: 100%;
+    }
+
+    .menu {
+      transition: all 0.5s ease;
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-md">
+    <div class="flex justify-between items-center px-6 md:px-20 py-5">
 
-<header class="flex flex-wrap justify-between items-center px-6 py-6 md:px-20 bg-white shadow-sm">
-  <h1 class="font-bold text-2xl md:text-3xl text-blue-500">BAYSIDE FINE JEWELERY</h1>
+      <h1 class="text-2xl md:text-4xl font-black text-blue-600 tracking-wider">
+        BAYSIDE
+      </h1>
 
-  <div class="text-2xl sm:hidden">
-    <i class="fa-solid fa-bars"></i>
-  </div>
+      <ul class="hidden md:flex gap-10 text-lg font-semibold text-gray-700">
+        <li class="hover:text-blue-500 duration-300 cursor-pointer">Home</li>
+        <li class="hover:text-blue-500 duration-300 cursor-pointer">Collection</li>
+        <li class="hover:text-blue-500 duration-300 cursor-pointer">About</li>
+        <li class="hover:text-blue-500 duration-300 cursor-pointer">Reviews</li>
+        <li class="hover:text-blue-500 duration-300 cursor-pointer">Contact</li>
+      </ul>
 
-  <ul class="hidden sm:flex  gap-6 text-gray-700 text-lg mt-4 md:mt-0">
-    <li class="hover:text-blue-500 cursor-pointer">Home</li>
-    <li class="hover:text-blue-500 cursor-pointer">About Us</li>
-    <li class="hover:text-blue-500 cursor-pointer">Shop</li>
-    <li class="hover:text-blue-500 cursor-pointer">Service</li>
-    <i class="fa-solid fa-bag-shopping text-blue-500 cursor-pointer"></i>
-  </ul>
-</header>
+      <div class="hidden md:flex gap-6 text-xl">
+        <i class="fa-solid fa-heart hover:text-red-500 cursor-pointer"></i>
+        <i class="fa-solid fa-cart-shopping text-blue-500 cursor-pointer"></i>
+      </div>
 
-
-<div class="bg-cover bg-center h-[400px] md:h-[600px] mt-6 rounded-lg"
-  style="background-image: url('https://i.pinimg.com/1200x/04/6a/92/046a9211b742e3f40bf6dcadddb5049c.jpg');">
-</div>
-
-
-<div class="mt-10 px-6 md:px-20">
-  <h1 class="text-blue-500 font-bold text-2xl md:text-3xl">Shop By Jewelry Type</h1>
-</div>
-
-<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 px-6 md:px-20 py-10">
-
-  <div class="text-center">
-    <img class="w-[160px] h-[160px] md:w-[200px] md:h-[200px] mx-auto rounded-lg shadow-md hover:scale-105 transition-transform duration-300"
-      src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" alt="Earrings">
-    <h1 class="font-bold text-xl mt-3">Earrings</h1>
-  </div>
-
-
-  <div class="text-center">
-    <img class="w-[160px] h-[160px] md:w-[200px] md:h-[200px] mx-auto rounded-lg shadow-md hover:scale-105 transition-transform duration-300"
-      src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" alt="Necklaces">
-    <h1 class="font-bold text-xl mt-3">Necklaces</h1>
-  </div>
-
-
-  <div class="text-center">
-    <img class="w-[160px] h-[160px] md:w-[200px] md:h-[200px] mx-auto rounded-lg shadow-md hover:scale-105 transition-transform duration-300"
-      src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" alt="Rings">
-    <h1 class="font-bold text-xl mt-3">Rings</h1>
-  </div>
-
-
-  <div class="text-center">
-    <img class="w-[160px] h-[160px] md:w-[200px] md:h-[200px] mx-auto rounded-lg shadow-md hover:scale-105 transition-transform duration-300"
-      src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" alt="Bracelets">
-    <h1 class="font-bold text-xl mt-3">Bracelets</h1>
-  </div>
-
-
-  <div class="text-center">
-    <img class="w-[160px] h-[160px] md:w-[200px] md:h-[200px] mx-auto rounded-lg shadow-md hover:scale-105 transition-transform duration-300"
-      src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" alt="Anklets">
-    <h1 class="font-bold text-xl mt-3">Anklets</h1>
-  </div>
-</div>
-
-
-    <div class="sm:flex w-[100%] mt-10">
-        <div class="bg-blue-500 sm:w-[50%]  sm:h-[400px] h-[430px]  text-white">
-           <h1 class="font-bold text-5xl sm:pl-30 pl-10 pt-10">Hand Created <br>
-        fine Piece </h1> 
-
-        <p class="sm:pl-30 pl-10">Lorem ipsum dolor sit, amet consectetur adipisicing elit. <br>
-             Sint adipisci possimus iusto pariatur quos totam magnam <br>
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. <br>
-             Sint adipisci possimus iusto pariatur quos totam magnam <br>
-              soluta delectus natus atque.</p>
-
-              <button class="bg-white text-black w-[100px] h-[30px] rounded-[5px] ml-30 mt-5">Learn More</button>
-        </div>
-
-        <img class="h-[400px]  sm:w-[50%] " src="https://i.pinimg.com/1200x/a8/73/50/a87350ee0f1539a63633287255c50729.jpg" alt="">
+      <button id="menuBtn" class="md:hidden text-2xl text-blue-500">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
 
-    <div>
-        <h1 class="font-bold sm:text-5xl text-3xl text-blue-500 pt-10 pl-10">Our latest Jewelery</h1>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="menu hidden flex-col bg-white px-6 py-6 gap-4 text-lg font-semibold md:hidden">
+      <a href="#">Home</a>
+      <a href="#">Collection</a>
+      <a href="#">About</a>
+      <a href="#">Reviews</a>
+      <a href="#">Contact</a>
+    </div>
+  </header>
+
+
+  <!-- Hero Section -->
+  <section
+    class="h-screen bg-cover bg-center relative flex items-center"
+    style="background-image:url('https://i.pinimg.com/1200x/04/6a/92/046a9211b742e3f40bf6dcadddb5049c.jpg')"
+  >
+
+    <div class="absolute inset-0 hero-overlay"></div>
+
+    <div class="relative z-10 px-6 md:px-24 text-white max-w-2xl fade-up">
+      <h1 class="text-5xl md:text-7xl font-black leading-tight">
+        Elegant <br /> Jewelry
+      </h1>
+
+      <p class="mt-6 text-lg text-gray-200 leading-8">
+        Discover luxury handcrafted jewelry designed with elegance,
+        beauty, and timeless fashion.
+      </p>
+
+      <div class="mt-8 flex gap-5 flex-wrap">
+        <button class="bg-blue-500 hover:bg-blue-600 px-8 py-4 rounded-full text-lg font-bold duration-300 shadow-xl hover:scale-105">
+          Shop Now
+        </button>
+
+        <button class="border border-white px-8 py-4 rounded-full text-lg hover:bg-white hover:text-black duration-300">
+          Explore
+        </button>
+      </div>
     </div>
 
-    <div class="sm:flex">
-        <div>
-            <img class="w-[300px] mt-10 sm:ml- ml-10 rounded-[10px]" src="https://i.pinimg.com/736x/82/3c/61/823c617973226450104847ad8922b8d3.jpg" alt="">
-        </div>
+  </section>
 
-         <div>
-            <img class="w-[300px] mt-10 sm:ml-30 ml-10  rounded-[10px]" src="https://i.pinimg.com/736x/82/3c/61/823c617973226450104847ad8922b8d3.jpg" alt="">
-        </div>
 
-         <div>
-            <img class="w-[300px] mt-10 sm:ml-30 ml-10  rounded-[10px]" src="https://i.pinimg.com/736x/82/3c/61/823c617973226450104847ad8922b8d3.jpg" alt="">
-        </div>
+  <!-- Categories -->
+  <section class="px-6 md:px-20 py-24">
+
+    <div class="text-center fade-up">
+      <h1 class="text-4xl md:text-5xl font-black text-blue-600">
+        Shop By Type
+      </h1>
+
+      <p class="mt-4 text-gray-500 text-lg">
+        Luxury collections designed for every style.
+      </p>
     </div>
 
-    <div>
-        <h1 class="font-bold sm:text-5xl text-3xl text-blue-500 pt-10 pl-10">Custommer Review</h1>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mt-16">
+
+      <div class="card-hover shine bg-white rounded-3xl p-5 text-center shadow-lg fade-up">
+        <img class="rounded-2xl h-[220px] w-full object-cover" src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" />
+        <h2 class="mt-5 text-2xl font-bold">Earrings</h2>
+      </div>
+
+      <div class="card-hover shine bg-white rounded-3xl p-5 text-center shadow-lg fade-up">
+        <img class="rounded-2xl h-[220px] w-full object-cover" src="https://i.pinimg.com/736x/82/3c/61/823c617973226450104847ad8922b8d3.jpg" />
+        <h2 class="mt-5 text-2xl font-bold">Rings</h2>
+      </div>
+
+      <div class="card-hover shine bg-white rounded-3xl p-5 text-center shadow-lg fade-up">
+        <img class="rounded-2xl h-[220px] w-full object-cover" src="https://i.pinimg.com/1200x/a8/73/50/a87350ee0f1539a63633287255c50729.jpg" />
+        <h2 class="mt-5 text-2xl font-bold">Necklace</h2>
+      </div>
+
+      <div class="card-hover shine bg-white rounded-3xl p-5 text-center shadow-lg fade-up">
+        <img class="rounded-2xl h-[220px] w-full object-cover" src="https://i.pinimg.com/736x/82/3c/61/823c617973226450104847ad8922b8d3.jpg" />
+        <h2 class="mt-5 text-2xl font-bold">Bracelet</h2>
+      </div>
+
+      <div class="card-hover shine bg-white rounded-3xl p-5 text-center shadow-lg fade-up">
+        <img class="rounded-2xl h-[220px] w-full object-cover" src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" />
+        <h2 class="mt-5 text-2xl font-bold">Diamond</h2>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- About -->
+  <section class="grid md:grid-cols-2 gap-10 items-center px-6 md:px-20 py-24 bg-blue-600 text-white">
+
+    <div class="fade-up">
+      <h1 class="text-5xl font-black leading-tight">
+        Hand Crafted <br /> Fine Pieces
+      </h1>
+
+      <p class="mt-8 leading-8 text-lg text-blue-100">
+        Every jewelry piece is designed with luxury materials and crafted
+        carefully to create unforgettable beauty and timeless elegance.
+      </p>
+
+      <button class="mt-8 bg-white text-black px-8 py-4 rounded-full font-bold hover:scale-105 duration-300">
+        Learn More
+      </button>
     </div>
 
-    <div class="sm:flex">
-        <div class="border border-2 w-[340px] h-45 rounded-[10px] mt-10 sm:ml-30 ml-5">
-            <p class="pt-5 pl-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br>
-                Dolorem sed in laudantium reprehenderit similique provident <br>
-                 facilis voluptas, sequi nisi incidunt?</p>
-        </div>
-
-        <div class="border border-2 w-[340px] h-45 rounded-[10px] mt-10 sm:ml-30 ml-5">
-            <p class="pt-5 pl-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br>
-                Dolorem sed in laudantium reprehenderit similique provident <br>
-                 facilis voluptas, sequi nisi incidunt?</p>
-        </div>
-
-        <div class="border border-2 w-[340px] h-45 rounded-[10px] mt-10 sm:ml-30 ml-5">
-            <p class="pt-5 pl-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br>
-                Dolorem sed in laudantium reprehenderit similique provident <br>
-                 facilis voluptas, sequi nisi incidunt?</p>
-        </div>
+    <div class="fade-up">
+      <img
+        class="rounded-3xl floating shadow-2xl"
+        src="https://i.pinimg.com/1200x/a8/73/50/a87350ee0f1539a63633287255c50729.jpg"
+      />
     </div>
 
-    <footer class="bg-black text-white mt-10 sm:h-70 h-190">
-        
+  </section>
 
-        <div class="sm:flex gap-30 pt-10">
 
-            <h1 class="font-bold text-4xl pl-10">Largerthsn</h1>
+  <!-- Latest Collection -->
+  <section class="px-6 md:px-20 py-24">
 
-            <div class="sm:flex gap-30 sm:pl-40">
-                <div>
-                <h1 class="font-bold text-2xl">Home</h1>
+    <div class="text-center fade-up">
+      <h1 class="text-5xl font-black text-blue-600">Latest Collection</h1>
+    </div>
 
-                <ul>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                </ul>
-            </div>
 
-            <div>
-                <h1 class="font-bold text-2xl">Home</h1>
+    <div class="grid md:grid-cols-3 gap-10 mt-16">
 
-                <ul>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                </ul>
-            </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-up">
+        <img class="h-[400px] w-full object-cover" src="https://i.pinimg.com/736x/82/3c/61/823c617973226450104847ad8922b8d3.jpg" />
 
-            <div>
-                <h1 class="font-bold text-2xl">Home</h1>
+        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Diamond Ring</h1>
+            <span class="text-blue-600 font-bold">$120</span>
+          </div>
 
-                <ul>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                    <li>About Us</li>
-                </ul>
-            </div>
-
-            <div>
-                <h1 class="text-4xl font-bold">Subscribe to get latest <br>
-                Updates</h1>
-                <input class="mt-10 bg-white w-60 h-10 rounded-l-lg" type="text"  placeholder="Your email"> <button class="w-20 h-10 bg-white text-black rounded-r-lg">submit</button>
-            </div>
-            </div>
+          <button class="mt-6 w-full bg-blue-500 hover:bg-blue-600 text-white py-4 rounded-2xl duration-300">
+            Add To Cart
+          </button>
         </div>
-    </footer>
-    
+      </div>
+
+
+      <div class="bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-up">
+        <img class="h-[400px] w-full object-cover" src="https://i.pinimg.com/1200x/86/4e/51/864e51f7e4a72552e4a55b4313fc4cc3.jpg" />
+
+        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Luxury Necklace</h1>
+            <span class="text-blue-600 font-bold">$150</span>
+          </div>
+
+          <button class="mt-6 w-full bg-blue-500 hover:bg-blue-600 text-white py-4 rounded-2xl duration-300">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+
+      <div class="bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-up">
+        <img class="h-[400px] w-full object-cover" src="https://i.pinimg.com/1200x/a8/73/50/a87350ee0f1539a63633287255c50729.jpg" />
+
+        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Gold Bracelet</h1>
+            <span class="text-blue-600 font-bold">$90</span>
+          </div>
+
+          <button class="mt-6 w-full bg-blue-500 hover:bg-blue-600 text-white py-4 rounded-2xl duration-300">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Reviews -->
+  <section class="bg-gray-100 px-6 md:px-20 py-24">
+
+    <div class="text-center fade-up">
+      <h1 class="text-5xl font-black text-blue-600">
+        Customer Reviews
+      </h1>
+    </div>
+
+
+    <div class="grid md:grid-cols-3 gap-10 mt-16">
+
+      <div class="bg-white p-10 rounded-3xl shadow-lg fade-up card-hover">
+        <div class="text-yellow-400 text-2xl">
+          ★★★★★
+        </div>
+
+        <p class="mt-6 text-gray-600 leading-8">
+          Amazing quality and very elegant design. I loved the premium feeling.
+        </p>
+
+        <h2 class="mt-6 font-bold text-xl">Sophia</h2>
+      </div>
+
+
+      <div class="bg-white p-10 rounded-3xl shadow-lg fade-up card-hover">
+        <div class="text-yellow-400 text-2xl">
+          ★★★★★
+        </div>
+
+        <p class="mt-6 text-gray-600 leading-8">
+          Fast delivery and the jewelry looked even better in real life.
+        </p>
+
+        <h2 class="mt-6 font-bold text-xl">Emma</h2>
+      </div>
+
+
+      <div class="bg-white p-10 rounded-3xl shadow-lg fade-up card-hover">
+        <div class="text-yellow-400 text-2xl">
+          ★★★★★
+        </div>
+
+        <p class="mt-6 text-gray-600 leading-8">
+          Beautiful packaging and premium customer experience.
+        </p>
+
+        <h2 class="mt-6 font-bold text-xl">Olivia</h2>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Newsletter -->
+  <section class="px-6 md:px-20 py-24">
+
+    <div class="bg-gradient-to-r from-blue-600 to-blue-400 rounded-[40px] p-10 md:p-20 text-center text-white fade-up">
+
+      <h1 class="text-4xl md:text-6xl font-black leading-tight">
+        Subscribe For <br /> Luxury Updates
+      </h1>
+
+      <p class="mt-6 text-lg text-blue-100">
+        Get latest jewelry collections and discounts directly to your email.
+      </p>
+
+      <div class="mt-10 flex flex-col md:flex-row justify-center gap-5">
+        <input
+          class="bg-white text-black px-6 py-4 rounded-full md:w-[400px] outline-none"
+          type="text"
+          placeholder="Enter your email"
+        />
+
+        <button class="bg-black hover:bg-gray-900 px-10 py-4 rounded-full duration-300 font-bold">
+          Subscribe
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="bg-black text-white px-6 md:px-20 py-20">
+
+    <div class="grid md:grid-cols-4 gap-14">
+
+      <div>
+        <h1 class="text-4xl font-black text-blue-500">BAYSIDE</h1>
+
+        <p class="mt-6 text-gray-400 leading-8">
+          Luxury jewelry designed for modern elegance and timeless beauty.
+        </p>
+      </div>
+
+
+      <div>
+        <h1 class="text-2xl font-bold mb-5">Quick Links</h1>
+
+        <ul class="space-y-4 text-gray-400">
+          <li class="hover:text-white cursor-pointer">Home</li>
+          <li class="hover:text-white cursor-pointer">About</li>
+          <li class="hover:text-white cursor-pointer">Collection</li>
+          <li class="hover:text-white cursor-pointer">Contact</li>
+        </ul>
+      </div>
+
+
+      <div>
+        <h1 class="text-2xl font-bold mb-5">Support</h1>
+
+        <ul class="space-y-4 text-gray-400">
+          <li class="hover:text-white cursor-pointer">FAQ</li>
+          <li class="hover:text-white cursor-pointer">Privacy</li>
+          <li class="hover:text-white cursor-pointer">Terms</li>
+          <li class="hover:text-white cursor-pointer">Help</li>
+        </ul>
+      </div>
+
+
+      <div>
+        <h1 class="text-2xl font-bold mb-5">Follow Us</h1>
+
+        <div class="flex gap-6 text-3xl">
+          <i class="fa-brands fa-facebook hover:text-blue-500 duration-300 cursor-pointer"></i>
+          <i class="fa-brands fa-instagram hover:text-pink-500 duration-300 cursor-pointer"></i>
+          <i class="fa-brands fa-tiktok hover:text-gray-300 duration-300 cursor-pointer"></i>
+          <i class="fa-brands fa-twitter hover:text-blue-400 duration-300 cursor-pointer"></i>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="border-t border-gray-800 mt-16 pt-8 text-center text-gray-500">
+      © 2026 Bayside Luxury Jewelry. All rights reserved.
+    </div>
+
+  </footer>
+
+
+  <!-- JavaScript -->
+  <script>
+
+    // Mobile Menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      mobileMenu.classList.toggle("flex");
+    });
+
+
+    // Scroll Animation
+    const fadeElements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    fadeElements.forEach((el) => observer.observe(el));
+
+
+    // Navbar Shadow On Scroll
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-2xl');
+      } else {
+        header.classList.remove('shadow-2xl');
+      }
+    });
+
+  </script>
+
 </body>
 </html>
